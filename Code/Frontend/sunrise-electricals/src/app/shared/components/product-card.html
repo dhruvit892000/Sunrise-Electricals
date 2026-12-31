@@ -5,7 +5,7 @@
     <span class="product-badge">{{ product().badge }}</span>
     }
 
-    @if (!imageError) {
+    @if (product().image && !imageError) {
     <img class="product-image" [src]="product().image" [alt]="product().name" loading="lazy" (error)="onImageError()" />
     } @else {
     <div class="product-image-placeholder" aria-label="Product image unavailable">
