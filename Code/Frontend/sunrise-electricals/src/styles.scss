@@ -3430,3 +3430,40 @@ body {
     height: 48px;
   }
 }
+
+
+/* Product catalogue: availability not yet confirmed with Sunrise */
+.availability-check {
+  background: #f1f3f5;
+  color: #536170;
+}
+
+/* Product detail fallback when a verified product photo is not available */
+.product-detail-image-placeholder {
+  display: flex;
+  min-height: 320px;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f5f7fa, #e9eef4);
+  color: #24364b;
+  text-align: center;
+}
+
+.product-detail-image-placeholder span {
+  color: #e56a1b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-detail-image-placeholder strong {
+  max-width: 320px;
+  font-size: 18px;
+  line-height: 1.4;
+}
