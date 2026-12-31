@@ -5,13 +5,24 @@
       <p class="eyebrow">Industrial Product Catalogue</p>
 
       <h1>
-        Electrical products for
-        <span>industrial procurement</span>
+        @if (brandValue() === 'all') {
+          Electrical products for
+          <span>industrial procurement</span>
+        } @else {
+          Browse
+          <span>{{ brandValue() }}</span>
+          products
+        }
       </h1>
 
       <p class="products-intro">
-        Browse trusted electrical products by brand, category, or SKU.
-        Get competitive pricing and bulk supply support for your project.
+        @if (brandValue() === 'all') {
+          Browse trusted electrical products by brand, category, or SKU.
+          Get competitive pricing and bulk supply support for your project.
+        } @else {
+          Explore the products currently listed for {{ brandValue() }}.
+          Contact our team for product availability and bulk procurement pricing.
+        }
       </p>
     </div>
 
@@ -79,7 +90,9 @@
   <!-- Results Header -->
   <div class="catalog-results-header">
     <div>
-      <p class="results-label">Product Catalogue</p>
+      <p class="results-label">
+        {{ brandValue() === 'all' ? 'Product Catalogue' : brandValue() + ' Products' }}
+      </p>
 
       <p class="results-count" role="status">
         {{ resultCount() }}
@@ -102,8 +115,13 @@
     <h2>No products found</h2>
 
     <p>
-      We couldn't find products matching your current search or filters.
-      Try a different keyword, brand, or category.
+      @if (brandValue() !== 'all') {
+        There are no verified {{ brandValue() }} products in the catalogue yet.
+        We're adding products as their model details are confirmed.
+      } @else {
+        We couldn't find products matching your current search or filters.
+        Try a different keyword, brand, or category.
+      }
     </p>
 
     <button mat-stroked-button type="button" (click)="clearFilters()">
