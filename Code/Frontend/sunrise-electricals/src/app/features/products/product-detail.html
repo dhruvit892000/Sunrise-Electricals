@@ -6,7 +6,14 @@
 
   <div class="product-detail-layout">
     <div class="product-detail-image">
-      <img [src]="item.image" [alt]="item.name" />
+      @if (item.image && !imageError) {
+      <img [src]="item.image" [alt]="item.name" (error)="onImageError()" />
+      } @else {
+      <div class="product-detail-image-placeholder" aria-label="Product image unavailable">
+        <span>{{ item.brand }}</span>
+        <strong>{{ item.name }}</strong>
+      </div>
+      }
 
       @if (item.badge) {
       <span class="product-detail-badge">
