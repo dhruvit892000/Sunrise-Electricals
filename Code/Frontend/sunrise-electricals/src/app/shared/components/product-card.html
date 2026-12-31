@@ -26,7 +26,8 @@
       </div>
 
       <span class="availability" [class.availability-limited]="product().availability === 'Limited'"
-        [class.availability-order]="product().availability === 'Made to Order'">
+        [class.availability-order]="product().availability === 'Made to Order'"
+        [class.availability-check]="product().availability === 'Check Availability'">
         {{ product().availability }}
       </span>
     </div>
