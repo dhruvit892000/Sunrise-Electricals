@@ -17,15 +17,15 @@ export class Home {
   readonly stats = this.catalog.stats;
   readonly brands = this.catalog.brands;
   readonly brandLogos = [
-    { name: 'L&T', domain: 'larsentoubro.com' },
-    { name: 'Siemens', domain: 'siemens.com' },
-    { name: 'Hager', domain: 'hager.com' },
-    { name: 'RR Kabel', domain: 'rrkabel.com' },
-    { name: 'Polycab', domain: 'polycab.com' },
-    { name: 'KEI', domain: 'kei-ind.com' },
-    { name: 'Crompton', domain: 'crompton.co.in' },
-    { name: 'Havells', domain: 'havells.com' },
-    { name: 'Syska', domain: 'syska.co.in' },
+    { name: 'L&T', image: 'assets/images/L&T.png' },
+    { name: 'Siemens', image: 'assets/images/siemens.png' },
+    { name: 'Hager', image: 'assets/images/hager.jpg' },
+    { name: 'RR Kabel', image: 'assets/images/RR Kabel.png' },
+    { name: 'Polycab', image: 'assets/images/Polycab.png' },
+    { name: 'KEI', image: 'assets/images/KEI.png' },
+    { name: 'Crompton', image: 'assets/images/Crompton.png' },
+    { name: 'Havells', image: 'assets/images/Havells.png' },
+    { name: 'Syska', image: 'assets/images/Syska.jpg' },
   ] as const;
   readonly highlights = this.catalog.highlights;
   readonly categories = this.catalog.categories;
