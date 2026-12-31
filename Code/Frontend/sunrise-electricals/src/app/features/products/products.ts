@@ -88,86 +88,71 @@ export class Products {
 
   readonly resultCount = computed(() => this.filteredProducts().length);
 
-  private initializing = true;
+  private syncingFromUrl = false;
+
+  readonly selectedBrandTitle = computed(() =>
+    this.brandValue() === 'all'
+      ? 'Electrical products for industrial procurement'
+      : `Explore ${this.brandValue()} products`,
+  );
 
   constructor() {
-    const params = this.route.snapshot.queryParamMap;
-
-    const search = params.get('search') ?? '';
-    const brand = params.get('brand') ?? 'all';
-    const category = params.get('category') ?? 'all';
-    const sort = params.get('sort') ?? 'default';
-
     /*
-     * Restore filters and sorting from URL.
-     * emitEvent is false so restoring values does not
-     * immediately overwrite the URL.
+     * Keep the form controls in sync with URL changes, including
+     * navigation between brand logos while already on /products.
      */
+    this.route.queryParamMap.subscribe((params) => {
+      this.syncingFromUrl = true;
 
-    this.search.setValue(search, { emitEvent: false });
+      const brand = params.get('brand') ?? 'all';
+      const category = params.get('category') ?? 'all';
+      const sort = params.get('sort') ?? 'default';
+      const validSortValues = [
+        'default',
+        'name-asc',
+        'name-desc',
+        'brand-asc',
+        'availability',
+      ];
 
-    if (this.brands.includes(brand)) {
-      this.brand.setValue(brand, { emitEvent: false });
-    }
+      this.search.setValue(params.get('search') ?? '');
+      this.brand.setValue(this.brands.includes(brand) ? brand : 'all');
+      this.category.setValue(this.categories.includes(category) ? category : 'all');
+      this.sort.setValue(validSortValues.includes(sort) ? sort : 'default');
 
-    if (this.categories.includes(category)) {
-      this.category.setValue(category, { emitEvent: false });
-    }
-
-    const validSortValues = [
-      'default',
-      'name-asc',
-      'name-desc',
-      'brand-asc',
-      'availability',
-    ];
-
-    if (validSortValues.includes(sort)) {
-      this.sort.setValue(sort, { emitEvent: false });
-    }
-
-    this.initializing = false;
-
-    /*
-     * From this point onward, changes are actual user changes.
-     */
+      this.syncingFromUrl = false;
+    });
 
     this.search.valueChanges.subscribe(() => {
-      if (!this.initializing) {
-        this.updateQueryParams();
-      }
+      if (!this.syncingFromUrl) this.updateQueryParams();
     });
 
     this.brand.valueChanges.subscribe(() => {
-      if (!this.initializing) {
-        this.updateQueryParams();
-      }
+      if (!this.syncingFromUrl) this.updateQueryParams();
     });
 
     this.category.valueChanges.subscribe(() => {
-      if (!this.initializing) {
-        this.updateQueryParams();
-      }
+      if (!this.syncingFromUrl) this.updateQueryParams();
     });
 
     this.sort.valueChanges.subscribe(() => {
-      if (!this.initializing) {
-        this.updateQueryParams();
-      }
+      if (!this.syncingFromUrl) this.updateQueryParams();
     });
   }
 
   clearFilters(): void {
-    this.search.setValue('', { emitEvent: false });
-    this.brand.setValue('all', { emitEvent: false });
-    this.category.setValue('all', { emitEvent: false });
-    this.sort.setValue('default', { emitEvent: false });
+    this.syncingFromUrl = true;
+    this.search.setValue('');
+    this.brand.setValue('all');
+    this.category.setValue('all');
+    this.sort.setValue('default');
+    this.syncingFromUrl = false;
 
     this.updateQueryParams();
   }
 
   private availabilityRank(
-    availability: 'In Stock' | 'Made to Order' | 'Limited',
+    availability: 'In Stock' | 'Made to Order' | 'Limited' | 'Check Availability',
   ): number {
     switch (availability) {
       case 'In Stock':
@@ -178,6 +163,9 @@ export class Products {
 
       case 'Made to Order':
         return 3;
+
+      case 'Check Availability':
+        return 4;
 
       default:
         return 99;
