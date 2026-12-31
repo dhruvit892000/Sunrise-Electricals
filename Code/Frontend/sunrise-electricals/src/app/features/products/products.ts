@@ -90,12 +90,6 @@ export class Products {
 
   private syncingFromUrl = false;
 
-  readonly selectedBrandTitle = computed(() =>
-    this.brandValue() === 'all'
-      ? 'Electrical products for industrial procurement'
-      : `Explore ${this.brandValue()} products`,
-  );
-
   constructor() {
     /*
      * Keep the form controls in sync with URL changes, including
