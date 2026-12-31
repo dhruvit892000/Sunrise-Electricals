@@ -401,3 +401,11 @@ A first-pass visual refresh was applied to the existing B2B storefront on the `D
 - This is a presentation-layer refresh. Existing Angular routes, catalog data, filters, quote forms, and navigation behavior were intentionally left unchanged.
 - Angular Material is already installed and remains the component foundation; the refresh uses Material components already present rather than introducing another UI library.
 - The changes have been committed directly to the `Development` branch. A local Angular production build and browser/axe verification have not been run in this environment and should be completed after pulling the branch.
+
+
+### 2026-12-31 — Featured SKU card refinement
+
+- Refined the Featured SKUs product cards in the global stylesheet to match the refreshed Sunrise visual system.
+- Updated product image panels, badge placement, brand/category hierarchy, availability indicators, product title and description treatment, specification rows, SKU/MOQ blocks, and action buttons.
+- Added responsive three-column desktop, two-column tablet, and single-column mobile layouts.
+- Kept the existing product-card template, product data, routing, availability logic, and quote actions unchanged.
