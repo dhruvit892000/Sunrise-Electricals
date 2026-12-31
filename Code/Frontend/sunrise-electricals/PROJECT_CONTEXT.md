@@ -409,3 +409,33 @@ A first-pass visual refresh was applied to the existing B2B storefront on the `D
 - Updated product image panels, badge placement, brand/category hierarchy, availability indicators, product title and description treatment, specification rows, SKU/MOQ blocks, and action buttons.
 - Added responsive three-column desktop, two-column tablet, and single-column mobile layouts.
 - Kept the existing product-card template, product data, routing, availability logic, and quote actions unchanged.
+
+
+## 17. L&T Product Catalogue Pilot — 2026-12-31
+
+### Objective
+Begin replacing generic L&T mock catalogue entries with verified, identifiable products. The first pilot SKU is Lauritz Knudsen EXORA MCB BB10030C.
+
+### Product record
+- Brand shown in Sunrise catalogue: L&T
+- Current manufacturer branding: Lauritz Knudsen (formerly L&T Switchgear)
+- Product: EXORA MCB, 1 Pole, 240V AC, 10kA, C Curve, 3A
+- Catalogue number: BB10030C
+- Verified product attributes: 3A rated current, single pole, 240V AC, 10kA breaking capacity, C-curve.
+- Supplier reference used for product identification: https://www.eleczo.com/lt-switchgear-exora-bb10030c-3-amp-1-pole-mcb.html
+- Pricing and stock were not copied because third-party retailer values are not Sunrise's selling price or confirmed inventory.
+- Product photo is intentionally left blank until a verified, usable product image is supplied; catalogue and detail views use a branded fallback instead of showing an unrelated image.
+
+### Implementation notes
+- Replaced the two generic L&T sample records with the single identified BB10030C pilot product so the L&T filter does not imply unverified L&T SKUs.
+- Added a neutral "Check Availability" state for products whose inventory has not been confirmed by Sunrise.
+- Changed the brand filter options to use the complete configured brand list, so brand-logo links remain valid even when a brand currently has no products.
+- Made Products-page filters respond to query-parameter changes while the page is already open, including direct navigation from one brand logo to another.
+- Updated filter restoration and Clear Filters so the reactive signals stay synchronized with the form controls.
+- Added product-image fallbacks to both catalogue cards and product detail pages.
+
+### Integration limitation / next step
+- The repository currently contains an Angular frontend and mock CatalogService; it does not contain a product backend or supplier API credentials.
+- No documented public product-search API was confirmed for the supplier references used in this pilot. Do not scrape retailer HTML from the browser or expose private API keys in Angular.
+- The first milestone is a verified catalogue record using the existing product model. A live supplier feed requires a documented API/feed agreement and a server-side integration endpoint.
+- Next: verify the BB10030C listing in the local app, add an approved product image, then expand the L&T catalogue using verified SKUs and supplier/manufacturer data.
