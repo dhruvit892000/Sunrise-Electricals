@@ -45,11 +45,20 @@
     </div>
 
     <ul class="brand-list">
-      @for (brand of brands; track brand) {
+      @for (brand of brandLogos; track brand.name) {
       <li>
-        <a [routerLink]="['/products']" [queryParams]="{ brand: brand }"
-          [attr.aria-label]="'View ' + brand + ' products'">
-          {{ brand }}
+        <a [routerLink]="['/products']" [queryParams]="{ brand: brand.name }"
+          [attr.aria-label]="'View ' + brand.name + ' products'">
+          <span class="brand-logo-frame">
+            <img
+              [src]="'https://www.google.com/s2/favicons?domain=' + brand.domain + '&sz=128'"
+              [alt]="brand.name + ' logo'"
+              loading="lazy"
+              width="64"
+              height="64"
+            />
+          </span>
+          <span class="brand-name">{{ brand.name }}</span>
         </a>
       </li>
       }
