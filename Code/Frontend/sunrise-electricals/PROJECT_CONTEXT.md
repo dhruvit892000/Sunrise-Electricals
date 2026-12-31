@@ -381,3 +381,23 @@ The website should become a B2B quotation and product enquiry platform where use
 - Contact page
 - About / company profile page
 - Maybe dealer / supplier partnership page in future
+
+
+## 16. UI Refresh — 2026-12-31
+
+A first-pass visual refresh was applied to the existing B2B storefront on the `Development` branch.
+
+### Files changed
+- `src/styles.scss`: Added a consolidated visual override layer while retaining the existing page structure and component behavior.
+
+### Design decisions
+- Introduced a more contemporary industrial-business palette: deep navy for primary navigation and footer, Sunrise orange for primary actions, and cool neutral surfaces for page backgrounds and cards.
+- Refined the header into a compact sticky navigation bar, corrected the logo image sizing, and improved desktop navigation and quote CTA states.
+- Updated the home hero, quick-quote panel, business metrics, brand tiles, category cards, and footer with clearer hierarchy, more consistent spacing, softer borders, and restrained elevation.
+- Improved responsive sizing for tablet and mobile layouts, including navigation, hero content, metrics, and category/brand grids.
+- Added reduced-motion handling and retained visible keyboard focus styling.
+
+### Scope and behavior
+- This is a presentation-layer refresh. Existing Angular routes, catalog data, filters, quote forms, and navigation behavior were intentionally left unchanged.
+- Angular Material is already installed and remains the component foundation; the refresh uses Material components already present rather than introducing another UI library.
+- The changes have been committed directly to the `Development` branch. A local Angular production build and browser/axe verification have not been run in this environment and should be completed after pulling the branch.
