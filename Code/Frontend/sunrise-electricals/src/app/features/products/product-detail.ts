@@ -30,6 +30,12 @@ export class ProductDetail {
     return slug ? this.catalog.productBySlug(slug) : undefined;
   });
 
+  imageError = false;
+
+  onImageError(): void {
+    this.imageError = true;
+  }
+
   readonly relatedProducts = computed(() => {
     const currentProduct = this.product();
 
