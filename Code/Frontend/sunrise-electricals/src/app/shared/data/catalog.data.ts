@@ -125,7 +125,7 @@ export const catalogProducts: ProductItem[] = [
     sku: 'BB10030C',
     description:
       'Single-pole EXORA miniature circuit breaker designed to protect electrical circuits against overload and short-circuit conditions.',
-    image: '',
+    image: 'assets/products/Exora mcb.jpg',
     priceLabel: 'Request Quote',
     badge: 'EXORA',
     availability: 'Check Availability',
