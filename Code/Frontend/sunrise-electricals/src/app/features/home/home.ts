@@ -16,6 +16,17 @@ export class Home {
 
   readonly stats = this.catalog.stats;
   readonly brands = this.catalog.brands;
+  readonly brandLogos = [
+    { name: 'L&T', domain: 'larsentoubro.com' },
+    { name: 'Siemens', domain: 'siemens.com' },
+    { name: 'Hager', domain: 'hager.com' },
+    { name: 'RR Kabel', domain: 'rrkabel.com' },
+    { name: 'Polycab', domain: 'polycab.com' },
+    { name: 'KEI', domain: 'kei-ind.com' },
+    { name: 'Crompton', domain: 'crompton.co.in' },
+    { name: 'Havells', domain: 'havells.com' },
+    { name: 'Syska', domain: 'syska.co.in' },
+  ] as const;
   readonly highlights = this.catalog.highlights;
   readonly categories = this.catalog.categories;
   readonly products = this.catalog.products;
