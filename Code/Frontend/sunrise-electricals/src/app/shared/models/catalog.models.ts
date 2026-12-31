@@ -14,7 +14,8 @@ export interface CategoryItem {
 export type ProductAvailability =
   | 'In Stock'
   | 'Made to Order'
-  | 'Limited';
+  | 'Limited'
+  | 'Check Availability';
 
 export interface ProductSpecification {
   label: string;
