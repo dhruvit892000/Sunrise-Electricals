@@ -21,7 +21,7 @@ export class CatalogService {
   readonly priceLists = catalogPriceLists;
 
   productBrands(): string[] {
-    return [...new Set(this.products.map((product) => product.brand))];
+    return [...this.brands];
   }
 
   productCategories(): string[] {
