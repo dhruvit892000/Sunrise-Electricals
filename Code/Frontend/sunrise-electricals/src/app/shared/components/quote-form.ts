@@ -5,6 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { CatalogService } from '../services/catalog.service';
+import { ProductItem } from '../models/catalog.models';
 
 @Component({
   selector: 'app-quote-form',
@@ -22,6 +23,7 @@ export class QuoteForm {
   private readonly fb = inject(FormBuilder);
 
   readonly sku = input('');
+  readonly product = input<ProductItem | null>(null);
   readonly submitted = signal(false);
 
   readonly categories = this.catalog.categories;
@@ -39,8 +41,28 @@ export class QuoteForm {
 
   constructor() {
     effect(() => {
+      const product = this.product();
       const sku = this.sku();
-      if (sku && this.form.controls.sku.value !== sku) {
+
+      if (product) {
+        const specificationSummary = product.specifications
+          .map((specification) => `${specification.label}: ${specification.value}`)
+          .join('\n');
+
+        this.form.patchValue({
+          category: product.category,
+          sku: product.sku,
+          message: [
+            `Product: ${product.name}`,
+            `Brand: ${product.brand}`,
+            `Catalogue number: ${product.sku}`,
+            'Specifications:',
+            specificationSummary,
+            '',
+            'Please share your price and availability.',
+          ].join('\n'),
+        });
+      } else if (sku && this.form.controls.sku.value !== sku) {
         this.form.controls.sku.setValue(sku);
       }
     });

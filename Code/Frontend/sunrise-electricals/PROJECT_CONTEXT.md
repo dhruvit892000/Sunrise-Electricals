@@ -439,3 +439,39 @@ Begin replacing generic L&T mock catalogue entries with verified, identifiable p
 - No documented public product-search API was confirmed for the supplier references used in this pilot. Do not scrape retailer HTML from the browser or expose private API keys in Angular.
 - The first milestone is a verified catalogue record using the existing product model. A live supplier feed requires a documented API/feed agreement and a server-side integration endpoint.
 - Next: verify the BB10030C listing in the local app, add an approved product image, then expand the L&T catalogue using verified SKUs and supplier/manufacturer data.
+
+
+## 18. Lauritz Knudsen EXORA 3P / 4P Catalogue Expansion — 2027-01-01
+
+### Objective
+Expand the existing L&T / Lauritz Knudsen switchgear pilot with verified EXORA MCB products in the requested three-pole and four-pole configurations. Product prices are not displayed; each product directs customers to Request Quote.
+
+### Verified catalogue records
+- EXORA MCB, 3 Pole (TP), 40A, 415V AC, 10kA, C Curve — catalogue number BB30400C.
+- EXORA MCB, 4 Pole (FP), 40A, 415V AC, 10kA, C Curve — catalogue number BB40400C.
+- Manufacturer product catalogue reference: https://smartshop.lk-ea.com/40-amp-mcb.html
+- The official Lauritz Knudsen SmartShop listing identifies the 3P and 4P 40A EXORA variants and their catalogue numbers.
+- The earlier 1P BB10030C pilot entry has been replaced in the active catalogue because the current product scope is 3P and 4P switchgear. No 5P product has been added because a matching manufacturer product has not been verified.
+- No manufacturer MRP, retailer selling price, or unconfirmed stock status is copied into Sunrise product data. Availability remains "Check Availability".
+- Product images remain blank until a suitable product image is confirmed for permitted use; the existing branded fallback is retained.
+
+### Quote prefill behavior
+- Product-card and product-detail Request Quote links now pass both SKU and product slug.
+- The Quote page resolves the selected product through the existing CatalogService.
+- The shared QuoteForm prepopulates category, catalogue number, product name, brand, and product specifications in the requirement message.
+- Generic quote links that only pass an SKU continue to populate the SKU field.
+- The existing form submission behavior is unchanged. It still shows the prototype success state and does not deliver an enquiry to email, CRM, or a backend endpoint.
+
+### Files changed
+- src/app/shared/data/catalog.data.ts
+- src/app/shared/components/product-card.html
+- src/app/features/products/product-detail.html
+- src/app/features/quote/quote.ts
+- src/app/features/quote/quote.html
+- src/app/shared/components/quote-form.ts
+- PROJECT_CONTEXT.md
+
+### Integration boundary
+- The catalogue remains frontend-managed data in the existing catalog.data.ts. No database or backend changes are included.
+- No live scraping, browser-side third-party requests, authentication bypass, or anti-bot circumvention is implemented.
+- A live supplier feed remains a separate future task requiring a supported, documented integration route.

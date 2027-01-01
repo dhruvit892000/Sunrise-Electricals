@@ -71,7 +71,7 @@
         View details
       </a>
 
-      <a mat-flat-button color="primary" routerLink="/quote" [queryParams]="{ sku: product().sku }">
+      <a mat-flat-button color="primary" routerLink="/quote" [queryParams]="{ sku: product().sku, product: product().slug }">
         Request Quote
       </a>
     </div>

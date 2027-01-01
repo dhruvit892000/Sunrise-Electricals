@@ -76,8 +76,8 @@
       </div>
 
       <div class="product-detail-actions">
-        <a mat-flat-button color="primary" routerLink="/quote" [queryParams]="{ sku: item.sku }">
-          Request Bulk Quote
+        <a mat-flat-button color="primary" routerLink="/quote" [queryParams]="{ sku: item.sku, product: item.slug }">
+          Request Quote
         </a>
 
         <a mat-stroked-button routerLink="/contact">
